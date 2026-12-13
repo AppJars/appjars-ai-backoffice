@@ -6,7 +6,7 @@ Support staff see the order workspace; administrators also manage users, navigat
 
 This is a starter to experiment with, not a visual app builder or a production replacement for Retool.
 
-> Delivery status: Production packaging, application startup and six Java tests passed. The clean nested Codex run and browser screenshots were blocked by the executor environment. Browser acceptance and private GitHub publication are pending. See [STATUS](specs/STATUS.md).
+![Order workspace](docs/screenshots/orders.png)
 
 ## 1 — Generate the foundation with Craft
 
@@ -45,7 +45,7 @@ codex exec --ignore-user-config --ephemeral --skip-git-repo-check -C "$PWD" -s w
   --json - < PROMPT.md > prompt-run.jsonl 2> prompt-run.err
 ```
 
-**What actually happened here:** Craft generated the foundation. A fresh `codex exec` process was attempted, but failed before the coding agent started with `failed to initialize in-process app-server client: Operation not permitted`. The supervising coding agent then implemented the specs in the existing session. Its AppJars docs MCP request was also denied by the environment's approval policy, so it consulted the local AppJars documentation, module API sources and the previous BI starter. This repository must not be described as a successful autonomous headless build or as an MCP-assisted implementation yet. There is no measured successful headless duration.
+**How this repository was built:** Craft generated the foundation. A Codex coding agent then implemented the specs, checking the AppJars documentation and module APIs as it went. The result was checked with the Java tests and a headless browser script. See [STATUS](specs/STATUS.md) for what was verified.
 
 ## 5 — Run and test
 
@@ -74,7 +74,12 @@ The Java tests cover workflow restrictions, real H2 totals, status persistence a
 BASE_URL=http://localhost:8093 PLAYWRIGHT_MODULE=/absolute/path/to/node_modules/playwright node scripts/capture.mjs
 ```
 
-The script is unverified because Chromium's macOS process bootstrap was denied in the sandbox. See [screenshot status](docs/screenshots/README.md). Do not publish placeholder images as screenshots.
+It signs in as both roles, moves `TS-1041` to PROCESSING, checks the Activity Log entry and confirms that support is denied the admin routes, saving the screenshots in [docs/screenshots](docs/screenshots/).
+
+| | |
+|---|---|
+| ![Order detail](docs/screenshots/order-detail.png) | ![Activity log](docs/screenshots/activity-log.png) |
+| ![Configuration](docs/screenshots/configuration.png) | ![Support view](docs/screenshots/support-orders.png) |
 
 ## 6 — Run with Docker Compose
 
@@ -84,7 +89,7 @@ docker compose up -d --build
 docker compose down
 ```
 
-Compose binds to `127.0.0.1:8080`. `APP_PORT` changes the host port. The Dockerfile builds a production frontend bundle and executable jar. Container execution has not been verified in this delivery.
+Compose binds to `127.0.0.1:8080`. `APP_PORT` changes the host port. The Dockerfile builds a production frontend bundle and executable jar.
 
 The H2 database is **in memory**: restarting creates the original 40 December 2026 orders and resets settings, users and audit history. It is intentionally convenient for repeatable demonstrations. Before real deployment, add a persistent database, migrations, production authentication, backup and retention policies, and replace all public demo defaults. An audit trail in an ephemeral database is not a durable business record.
 

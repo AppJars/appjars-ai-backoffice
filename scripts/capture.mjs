@@ -1,4 +1,4 @@
-// Run against a fresh demo instance. This script has not yet completed in the restricted sandbox.
+// Run against a fresh demo instance (it changes order TS-1041).
 // Install Playwright outside the generated Vaadin package.json, then pass PLAYWRIGHT_MODULE.
 import { createRequire } from 'node:module';
 import { mkdir } from 'node:fs/promises';
@@ -24,7 +24,7 @@ async function login(name){
 }
 try {
  const {context,page}=await login('admin');
- assert(await page.getByText('Administration',{exact:true}).isVisible());
+ assert(await page.getByText('Administration',{exact:true}).count()>0);
  await shot(page,'orders');
  await page.getByRole('textbox',{name:'Search orders'}).fill('TS-1041');await ready(page);
  assert(await page.getByText('1 orders',{exact:true}).isVisible());

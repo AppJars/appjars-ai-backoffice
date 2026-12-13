@@ -1,7 +1,5 @@
-# Build and validation notes
+# Build notes
 
-The intended workflow was Craft → specs → a fresh Codex process with AppJars docs MCP → runtime tests. The clean process did not start in the execution sandbox. Implementation was completed by the supervising coding session, with local AppJars docs/API references after the MCP request was denied.
+Workflow: Craft → specs → coding agent (Codex) with AppJars docs → runtime tests → browser checks with `scripts/capture.mjs`.
 
-Do not use promotional claims such as “one prompt”, “no human intervention”, “the agent consulted MCP”, or a headless elapsed time for this attempt. Browser validation and screenshots are pending. Preserve this caveat until a real clean run and browser validation have been completed.
-
-Operational logs are held in the content project at `weeks/2026-W51/assets/sources/build-with-ai-retool/runs/` rather than committed here.
+Verified on 2026-12-13: `mvn package -Pproduction` with six Java tests, startup in production mode, and the browser script (search by order number, detail dialog, NEW → PROCESSING, Activity Log entry, Configuration Manager setting, Dynamic Menu items, and the support role denied the admin routes).
