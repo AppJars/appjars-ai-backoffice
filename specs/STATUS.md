@@ -11,7 +11,7 @@
 ## Verification
 
 - `mvn -B package -Pproduction`: 6 tests passed (2 workflow + 4 integration with Spring, H2 and the AppJars services).
-- Production jar starts in Vaadin production mode.
+- Production jar starts in Vaadin production mode; `docker compose up -d --build` builds the image and serves `/login`.
 - `scripts/capture.mjs` (Playwright, headless Chromium): passed and produced `docs/screenshots/`.
 
 ## Findings fixed during verification
